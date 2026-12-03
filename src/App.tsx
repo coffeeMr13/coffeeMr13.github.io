@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import { X } from 'lucide-react';
-import { ImmersiveStage } from './three/ImmersiveStage';
 import { TopHudHeader } from './components/TopHudHeader';
 import { HeroStation } from './components/HeroStation';
 import { OnsiteTicketingSim } from './components/OnsiteTicketingSim';
@@ -30,8 +29,6 @@ export function App() {
       <a className="skip-link" href="#contenido">
         Saltar al contenido principal
       </a>
-
-      <ImmersiveStage />
 
       <TopHudHeader />
 

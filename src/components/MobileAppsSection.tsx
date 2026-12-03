@@ -14,9 +14,9 @@ export function MobileAppsSection() {
   const calcResult = useMemo(() => {
     const hours = Math.max(0, printMinutes) / 60;
     const material = Math.max(0, weightG) * Math.max(0, costPerGram);
-    const electricity = (180 / 1000) * hours * 0.16; // 180W impresora, 0.16 €/kWh
-    const wear = hours * 0.35; // 0.35 €/h desgaste/amortización
-    const labor = (10 / 60) * 12; // 10 min preparación a 12 €/h
+    const electricity = (180 / 1000) * hours * 0.16;
+    const wear = hours * 0.35;
+    const labor = (10 / 60) * 12;
     const totalCost = material + electricity + wear + labor;
 
     const vat = 0.21;
@@ -63,134 +63,139 @@ export function MobileAppsSection() {
   const activeMeal = nutriPresets[mealPreset];
 
   return (
-    <section className="station-section" id="apps" aria-labelledby="apps-title">
-      <div className="panel-card panel-left">
-        <h2 id="apps-title">Aplicaciones Móviles · Calc 3D y Coffeex Nutri IA</h2>
+    <section className="editorial-section" id="apps" aria-labelledby="apps-title">
+      <h2 id="apps-title">Aplicaciones Móviles · Calc 3D y Coffeex Nutri IA</h2>
+      <div className="gold-rule" aria-hidden="true" />
 
-        <div className="meta-row">
-          <span className="meta-tag meta-tag-amber">Flutter · Dart · SQLite</span>
-          <span className="meta-tag">React Native · Expo 58</span>
-          <span className="meta-tag">APKs Android Compilados</span>
+      <div className="meta-row">
+        <span className="meta-tag meta-tag-gold">Flutter · Dart · SQLite</span>
+        <span className="meta-tag">React Native · Expo 58</span>
+        <span className="meta-tag">APKs Android Compilados</span>
+      </div>
+
+      <p className="lead-copy">
+        Dos aplicaciones reales compiladas en APK para Android: control técnico de costes
+        operativos/amortización de maquinaria en <strong>Calc 3D</strong> y captura nutricional por
+        cámara y códigos de barras en <strong>Coffeex Nutri IA</strong>.
+      </p>
+
+      <div className="split-grid">
+        <div className="surface-panel">
+          <h3>
+            <Calculator size={18} aria-hidden="true" /> Calc 3D · Simulador en vivo
+          </h3>
+          <p>
+            Calcula coste de material, consumo eléctrico en kWh, desgaste por hora de máquina, mano
+            de obra, IVA (21 %) y margen neto en tiempo real.
+          </p>
+
+          <div className="calc-form-grid">
+            <div className="field-group">
+              <label htmlFor="calc-weight">Peso pieza (gramos)</label>
+              <input
+                id="calc-weight"
+                type="number"
+                className="field-input"
+                min={1}
+                max={2000}
+                value={weightG}
+                onChange={(e) => setWeightG(Number(e.target.value) || 0)}
+              />
+            </div>
+            <div className="field-group">
+              <label htmlFor="calc-mins">Tiempo máquina (min)</label>
+              <input
+                id="calc-mins"
+                type="number"
+                className="field-input"
+                min={1}
+                max={3000}
+                value={printMinutes}
+                onChange={(e) => setPrintMinutes(Number(e.target.value) || 0)}
+              />
+            </div>
+            <div className="field-group">
+              <label htmlFor="calc-gram">Coste material (€/g)</label>
+              <input
+                id="calc-gram"
+                type="number"
+                step="0.002"
+                className="field-input"
+                min={0.005}
+                max={0.5}
+                value={costPerGram}
+                onChange={(e) => setCostPerGram(Number(e.target.value) || 0)}
+              />
+            </div>
+            <div className="field-group">
+              <label htmlFor="calc-margin">Margen objetivo (%)</label>
+              <input
+                id="calc-margin"
+                type="number"
+                className="field-input"
+                min={5}
+                max={80}
+                value={marginPercent}
+                onChange={(e) => setMarginPercent(Number(e.target.value) || 0)}
+              />
+            </div>
+          </div>
+
+          <div className="result-strip" aria-live="polite">
+            <div className="result-cell">
+              <span>Coste Real</span>
+              <strong>{calcResult.totalCost} €</strong>
+            </div>
+            <div className="result-cell">
+              <span>PVP c/ IVA</span>
+              <strong>{calcResult.pvp} €</strong>
+            </div>
+            <div className="result-cell">
+              <span>Beneficio</span>
+              <strong>{calcResult.profit} €</strong>
+            </div>
+          </div>
         </div>
 
-        <p className="lead-copy">
-          Dos aplicaciones reales compiladas en APK para Android: control técnico de costes
-          operativos/amortización de maquinaria en <strong>Calc 3D</strong> y captura nutricional
-          por cámara y códigos de barras en <strong>Coffeex Nutri IA</strong>.
-        </p>
+        <div className="surface-panel">
+          <h3>
+            <Smartphone size={18} aria-hidden="true" /> Coffeex Nutri IA (Expo Camera)
+          </h3>
+          <p>
+            Aplicación móvil en React Native y Expo 58 con permisos de cámara para escaneo de
+            códigos EAN-13, análisis de comidas y almacenamiento persistente en el dispositivo.
+          </p>
 
-        <h3>
-          <Calculator size={18} aria-hidden="true" /> Calc 3D · Simulador en vivo (fórmula real)
-        </h3>
-        <p>
-          Calcula coste de material, consumo eléctrico en kWh, desgaste por hora de máquina, mano de
-          obra, IVA (21 %) y margen neto en tiempo real.
-        </p>
+          <div className="actions-row">
+            <button
+              type="button"
+              className={mealPreset === 'desayuno' ? 'btn-primary' : 'btn-secondary'}
+              onClick={() => setMealPreset('desayuno')}
+            >
+              <Camera size={14} aria-hidden="true" />
+              <span>Desayuno</span>
+            </button>
+            <button
+              type="button"
+              className={mealPreset === 'comida' ? 'btn-primary' : 'btn-secondary'}
+              onClick={() => setMealPreset('comida')}
+            >
+              <Camera size={14} aria-hidden="true" />
+              <span>Comida</span>
+            </button>
+            <button
+              type="button"
+              className={mealPreset === 'postentreno' ? 'btn-primary' : 'btn-secondary'}
+              onClick={() => setMealPreset('postentreno')}
+            >
+              <Camera size={14} aria-hidden="true" />
+              <span>Post-entreno</span>
+            </button>
+          </div>
 
-        <div className="calc-form-grid">
-          <div className="field-group">
-            <label htmlFor="calc-weight">Peso pieza (gramos)</label>
-            <input
-              id="calc-weight"
-              type="number"
-              className="field-input"
-              min={1}
-              max={2000}
-              value={weightG}
-              onChange={(e) => setWeightG(Number(e.target.value) || 0)}
-            />
+          <div className="terminal-log">
+            {`[EXPO-CAMERA] EAN-13: ${activeMeal.barcode} -> ${activeMeal.title}\n[MACROS] ${activeMeal.kcal} kcal · Prot: ${activeMeal.protein} · Carb: ${activeMeal.carbs} · Grasas: ${activeMeal.fat}`}
           </div>
-          <div className="field-group">
-            <label htmlFor="calc-mins">Tiempo máquina (min)</label>
-            <input
-              id="calc-mins"
-              type="number"
-              className="field-input"
-              min={1}
-              max={3000}
-              value={printMinutes}
-              onChange={(e) => setPrintMinutes(Number(e.target.value) || 0)}
-            />
-          </div>
-          <div className="field-group">
-            <label htmlFor="calc-gram">Coste material (€/g)</label>
-            <input
-              id="calc-gram"
-              type="number"
-              step="0.002"
-              className="field-input"
-              min={0.005}
-              max={0.5}
-              value={costPerGram}
-              onChange={(e) => setCostPerGram(Number(e.target.value) || 0)}
-            />
-          </div>
-          <div className="field-group">
-            <label htmlFor="calc-margin">Margen objetivo (%)</label>
-            <input
-              id="calc-margin"
-              type="number"
-              className="field-input"
-              min={5}
-              max={80}
-              value={marginPercent}
-              onChange={(e) => setMarginPercent(Number(e.target.value) || 0)}
-            />
-          </div>
-        </div>
-
-        <div className="result-strip" aria-live="polite">
-          <div className="result-cell">
-            <span>Coste Real</span>
-            <strong>{calcResult.totalCost} €</strong>
-          </div>
-          <div className="result-cell">
-            <span>PVP c/ IVA</span>
-            <strong>{calcResult.pvp} €</strong>
-          </div>
-          <div className="result-cell">
-            <span>Beneficio</span>
-            <strong>{calcResult.profit} €</strong>
-          </div>
-        </div>
-
-        <h3>
-          <Smartphone size={18} aria-hidden="true" /> Coffeex Nutri IA (Expo Camera + Escáner)
-        </h3>
-        <p>
-          App móvil con permisos de cámara para lectura de códigos de barras y análisis de platos
-          con almacenamiento local persistente.
-        </p>
-
-        <div className="actions-row">
-          <button
-            type="button"
-            className={mealPreset === 'desayuno' ? 'btn-primary' : 'btn-secondary'}
-            onClick={() => setMealPreset('desayuno')}
-          >
-            <Camera size={14} aria-hidden="true" />
-            <span>Desayuno</span>
-          </button>
-          <button
-            type="button"
-            className={mealPreset === 'comida' ? 'btn-primary' : 'btn-secondary'}
-            onClick={() => setMealPreset('comida')}
-          >
-            <Camera size={14} aria-hidden="true" />
-            <span>Comida</span>
-          </button>
-          <button
-            type="button"
-            className={mealPreset === 'postentreno' ? 'btn-primary' : 'btn-secondary'}
-            onClick={() => setMealPreset('postentreno')}
-          >
-            <Camera size={14} aria-hidden="true" />
-            <span>Post-entreno</span>
-          </button>
-        </div>
-
-        <div className="terminal-log">
-          {`[EXPO-CAMERA] EAN-13: ${activeMeal.barcode} -> ${activeMeal.title}\n[MACROS] ${activeMeal.kcal} kcal · Prot: ${activeMeal.protein} · Carb: ${activeMeal.carbs} · Grasas: ${activeMeal.fat}`}
         </div>
       </div>
     </section>

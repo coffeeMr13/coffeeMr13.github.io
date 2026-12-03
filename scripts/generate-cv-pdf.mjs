@@ -65,7 +65,7 @@ async function main() {
   .role {
     font-size: 11pt;
     font-weight: 700;
-    color: #B45309;
+    color: #9A7B2C;
     margin: 0 0 6px;
   }
   .contact {
@@ -147,12 +147,12 @@ async function main() {
       <p class="contact">
         Ocaña, Toledo (10 min de Ontígola) · Disponibilidad presencial inmediata<br />
         Tel: +34 642 69 79 59 · Email: <a href="mailto:caiopra1@gmail.com">caiopra1@gmail.com</a><br />
-        Portfolio Interactivo 3D: <a href="https://coffeemr13.github.io/">https://coffeemr13.github.io/</a> · GitHub: <a href="https://github.com/coffeeMr13">github.com/coffeeMr13</a>
+        Portfolio Interactivo: <a href="https://coffeemr13.github.io/">https://coffeemr13.github.io/</a> · GitHub: <a href="https://github.com/coffeeMr13">github.com/coffeeMr13</a>
       </p>
     </div>
     <div class="qr-wrap">
       ${qrSvg}
-      <div class="qr-caption">Portfolio Web 3D</div>
+      <div class="qr-caption">Portfolio Web</div>
     </div>
   </header>
 

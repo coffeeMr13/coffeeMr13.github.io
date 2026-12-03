@@ -41,28 +41,41 @@ export function WalletProjectSection() {
   };
 
   return (
-    <section className="station-section" id="wallet" aria-labelledby="wallet-title">
-      <div className="panel-card panel-right">
-        <h2 id="wallet-title">Wallet Loyalty · Tarjetas Apple &amp; Google Wallet + QR Antifraude</h2>
+    <section className="editorial-section" id="wallet" aria-labelledby="wallet-title">
+      <h2 id="wallet-title">Wallet Loyalty · Tarjetas Apple &amp; Google Wallet + QR Antifraude</h2>
+      <div className="gold-rule" aria-hidden="true" />
 
-        <div className="meta-row">
-          <span className="meta-tag meta-tag-amber">Next.js · TypeScript</span>
-          <span className="meta-tag">Supabase Auth &amp; RLS</span>
-          <span className="meta-tag">Apple Wallet · Google Wallet</span>
+      <div className="split-grid">
+        <div>
+          <div className="meta-row">
+            <span className="meta-tag meta-tag-gold">Next.js · TypeScript</span>
+            <span className="meta-tag">Supabase Auth &amp; RLS</span>
+            <span className="meta-tag">Apple &amp; Google Wallet</span>
+          </div>
+
+          <p className="lead-copy">
+            Plataforma SaaS multi-cliente que desarrollé para generar pases nativos en Apple Wallet
+            y Google Wallet con lectura rápida por QR de un solo uso y lógica segura en servidor.
+          </p>
+
+          <p>
+            Aporta experiencia directa en identificación digital, emisión de tokens únicos sin
+            duplicados, aislamiento de datos por centro y validación en tiempo real desde cualquier
+            terminal.
+          </p>
+
+          <ul className="feature-list">
+            <li>
+              <ShieldCheck size={18} aria-hidden="true" />
+              <span>
+                <strong>Seguridad y control en servidor:</strong> los escaneos QR caducan tras su
+                primer uso para impedir fraudes o relecturas en terminal.
+              </span>
+            </li>
+          </ul>
         </div>
 
-        <p className="lead-copy">
-          Plataforma SaaS multi-cliente que desarrollé para generar pases nativos en Apple Wallet y
-          Google Wallet con lectura rápida por QR de un solo uso y lógica segura en servidor.
-        </p>
-
-        <p>
-          Aporta experiencia directa en identificación digital, emisión de tokens únicos sin
-          duplicados, aislamiento de datos por centro/cliente y validación en tiempo real desde
-          cualquier terminal.
-        </p>
-
-        <div className="wallet-pass" aria-label="Simulador interactivo de tarjeta Wallet Loyalty">
+        <div className="surface-panel" aria-label="Simulador interactivo de tarjeta Wallet Loyalty">
           <div className="wallet-pass-head">
             <div className="wallet-brand">
               <img
@@ -75,7 +88,7 @@ export function WalletProjectSection() {
                 <span className="spec-label">Token activo: {token}</span>
               </div>
             </div>
-            <span className="meta-tag meta-tag-amber">{stamps} / 6 sellos</span>
+            <span className="meta-tag meta-tag-gold">{stamps} / 6 sellos</span>
           </div>
 
           <div className="stamps-track" aria-label="Progreso de visitas">
@@ -108,16 +121,6 @@ export function WalletProjectSection() {
             {logs.join('\n')}
           </div>
         </div>
-
-        <ul className="feature-list">
-          <li>
-            <ShieldCheck size={18} aria-hidden="true" />
-            <span>
-              <strong>Seguridad y control en servidor:</strong> los escaneos QR caducan tras su
-              primer uso para impedir fraudes o relecturas en terminal.
-            </span>
-          </li>
-        </ul>
       </div>
     </section>
   );

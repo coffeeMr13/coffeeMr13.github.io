@@ -1,7 +1,41 @@
+import { useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Cpu, FileDown } from 'lucide-react';
 import { CANDIDATE_PROFILE } from '../data/portfolioData';
 
+gsap.registerPlugin(ScrollTrigger);
+
 export function TopHudHeader() {
+  const progressRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const bar = progressRef.current;
+    if (!bar) return;
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) {
+      bar.style.transform = 'scaleX(1)';
+      return;
+    }
+
+    const tween = gsap.to(bar, {
+      scaleX: 1,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: document.documentElement,
+        start: 'top top',
+        end: 'bottom bottom',
+        scrub: 0.25
+      }
+    });
+
+    return () => {
+      tween.scrollTrigger?.kill();
+      tween.kill();
+    };
+  }, []);
+
   return (
     <header className="top-header">
       <div className="top-header-inner">
@@ -45,6 +79,9 @@ export function TopHudHeader() {
             <span>Descargar CV</span>
           </a>
         </nav>
+      </div>
+      <div className="scroll-progress-track" aria-hidden="true">
+        <div className="scroll-progress-bar" ref={progressRef} />
       </div>
     </header>
   );
